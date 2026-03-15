@@ -24,8 +24,15 @@ This repo has 3 apps:
 
 With this setup, the browser talks to the Vite dev server, and Vite proxies `/basic-api/**` to the BFF. This avoids CORS issues and keeps dev/prod base paths consistent.
 
+## BFF Self-Test
+
+- `GET http://localhost:3000/basic-api/self-test`
+  - Probes Strapi `/admin/init` (required), `/admin`, `/api` (404 is normal), and `${STRAPI_ARTICLES_PATH}` and returns structured hints.
+  - If `${STRAPI_ARTICLES_PATH}` is 404, it will try to read local Strapi schemas (monorepo) to suggest candidate endpoints.
+- `GET http://localhost:3000/basic-api/test`
+  - Alias of `self-test` for convenience.
+
 ## Production (Same-Origin) Idea
 
 - `my-vben-admin/.env.production` uses `VITE_GLOB_API_URL=/basic-api`
 - Put a reverse-proxy (nginx, ingress) in front to forward `/basic-api/**` to the BFF service.
-

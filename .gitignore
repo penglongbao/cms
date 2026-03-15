@@ -1,57 +1,55 @@
-# ========================
-# 1. 根目录专属忽略
-# ========================
-# 彻底屏蔽跨盘符生成的 pnpm 本地存储库
+# Root workspace repo (.git exists in f:\文档\cms)
+#
+# Dependencies
+node_modules/
 .pnpm-store/
 pnpm-store/
 
-# ========================
-# 2. 依赖包 (所有子项目通用)
-# ========================
-node_modules/
-
-# ========================
-# 3. 环境变量与机密配置
-# ========================
-# 忽略所有的 .env 文件，防止数据库密码和线上配置泄露
-.env
-.env.*
-# 但放行示例文件，方便其他电脑 clone 后参考配置
-!.env.example
-!.env.development.example
-
-# ========================
-# 4. 构建与打包产物 (Vben, NestJS, Strapi 通用)
-# ========================
+# Build outputs / caches
 dist/
 build/
 .cache/
 .output/
+.tmp/
+.temp/
+coverage/
+.nyc_output/
 
-# ========================
-# 5. Strapi 专属忽略
-# ========================
-# 忽略上传到 Strapi 的本地测试图片和视频，防止 Git 仓库变得无限大
-my-strapi-backend/public/uploads/
-my-strapi-backend/.tmp/
-# 忽略本地 SQLite 数据库文件（如果你本地测试用过的话）
-*.db
-*.sqlite
-*.sqlite-journal
-
-# ========================
-# 6. 日志文件
-# ========================
+# Logs
+*.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
-*.log
+lerna-debug.log*
 
-# ========================
-# 7. IDE 与操作系统垃圾文件
-# ========================
-.idea/
-.vscode/
+# Local env files (ignore by default; allow selected safe ones)
+.env
+.env.*
+
+# Always keep examples
+!.env.example
+!.env.*.example
+
+# Allow committing frontend/BFF presets (still ignore *.local)
+!my-vben-admin/.env
+!my-vben-admin/.env.development
+!my-vben-admin/.env.production
+!my-vben-admin/.env.test
+!my-bff-service/.env.development
+!my-bff-service/.env.production
+!my-bff-service/.env.test
+!my-bff-service/.env.example
+my-vben-admin/.env.local
+my-vben-admin/.env.*.local
+my-bff-service/.env.local
+my-bff-service/.env.*.local
+
+# Backup nested repos (in case we renamed .git -> .git.bak-*)
+**/.git.bak-*/
+
+# OS / IDE (ignore only at repo root; subprojects may want to commit their own settings)
+/.idea/
+/.vscode/
 .DS_Store
 Thumbs.db
