@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: my_cms_postgres
+    restart: always
+    environment:
+      POSTGRES_USER: strapi_user         # 数据库用户名
+      POSTGRES_PASSWORD: strapi_password # 数据库密码
+      POSTGRES_DB: strapi_db             # 数据库名称
+    ports:
+      - "5432:5432" # 将容器内的 5432 端口映射到你电脑的 5432 端口
+    volumes:
+      - pg_data:/var/lib/postgresql/data # 将数据挂载到本地，防止容器删除后数据丢失
+
+volumes:
+  pg_data:
